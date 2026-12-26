@@ -75,6 +75,10 @@ else
 	exit 1
 fi
 
+if [ -z "$HW_ADDR" ]; then
+	echo "Cannot find HW address for $HOST ($IP_ADDR) in ARP cache!"
+	exit 1
+fi
 if [ -z "$IP_ADDR" ]; then
 	echo "Cannot find IP address for HW address $HW_ADDR in ARP cache!"
 	exit 1
